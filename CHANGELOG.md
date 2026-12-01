@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (behavior)
+- **SwiftMCPServer `from: "5.9.2"` -> `from: "6.0.0", traits: ["KitTransport"]`: moved to the kit HTTP transport.**
+  Found missing from an outside-vantage probe run (`swiftpentest`) against the live server: no `Strict-Transport-Security`,
+  `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` or `Cache-Control: no-store`, and a wildcard
+  `Access-Control-Allow-Origin` despite requiring authentication. The kit transport (`SwiftHTTPService`/`SwiftTLSKit`,
+  pulled in only by the trait) sends all of those on every response, negotiates HTTP/2, rate-limits by default (30/s
+  burst 120 on authenticated routes, 1/s burst 30 on `/register`/`/token`/`/authorize`), and sends HSTS off by
+  default pending a deliberate `--hsts` turn-on. Resolves to SwiftMCPServer 6.2.0 (the latest 6.x; `from: "6.0.0"`
+  deliberately stays below 7.0.0's unrelated API-key-digest change, a separate rollout). `Package.swift`/
+  `Package.resolved` only; no source change. **Deploy per SwiftMCPServer `project/runbooks/KitTransportRollout.md`
+  (C3): first deploy carries `--hsts off`; redeploy needed.**
+
 ### Security
 - **swift-nio family brought to latest (resolved-version change only; no manifest or source change).**
   Resolved before -> after: swift-nio 2.103.0 -> 2.105.0, swift-nio-ssl 2.37.0 -> 2.37.6,
