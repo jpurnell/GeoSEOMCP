@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- SwiftMCPServer 8.1.0: server info reports the authentication the listener actually enforces.
+
 ### Changed (behavior)
 - **SwiftMCPServer `from: "7.0.0"` -> `from: "8.0.0"`: API keys move to an owner-only SQLite database (`api-keys.sqlite`).**
   No source change; `Package.swift`/`Package.resolved` only. **Deploy per SwiftMCPServer `project/runbooks/KeyStoreSqliteRollout.md`:
