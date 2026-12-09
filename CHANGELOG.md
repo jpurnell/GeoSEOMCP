@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-09
+
+**Major: the HTTPS listener's TLS now offers X25519MLKEM768 then secp384r1 only, by default.** SwiftMCPServer `from: "8.1.0"` -> `from: "9.0.0"` (with the `KitTransport` trait), which brings SwiftHTTPService 2.0.0 and SwiftTLSKit 2.0.0. No source change in this package; `Package.swift`/`Package.resolved` only. The version matches the `1.0.0` the server already reports as its `serverVersion`.
+
+### Operator notes (read before deploying)
+- **TLS key exchange.** A listener started with TLS offers X25519MLKEM768 then secp384r1 and nothing else, where it used to offer the TLS library's wider list. A client that offers only x25519 and secp256r1 (an older OpenSSL or Go build, a library with neither group) is refused in the handshake with `handshake_failure`. Measured upstream: current macOS URLSession and the portfolio's Swift client connect on TLS 1.3 with the hybrid group. Under TLS 1.2 a P-384 leaf is not served to a client lacking secp384r1. A listener without TLS is unchanged.
+- **No option here to widen it.** This server does not set SwiftMCPServer's `HTTPServiceOptions.keyExchangeGroups`, and exposes no flag or environment variable for it; widening means a source change (`.serviceOptions(...)` with `.libraryDefault` in `Sources/GeoSEOMCPServer/main.swift`).
+- **Unchanged:** command-line flags (`--http`, `--host`, `--generate-key`, `--import-keys`), environment variables, ports, the `api-keys.sqlite` key store and its file format, and the stdio transport. TLS certificate and key paths are not configured by this package; they come from SwiftMCPServer's own TLS settings, and 9.0.0 did not change them.
+- Resolved: SwiftMCPServer 9.0.0, SwiftHTTPService 2.0.0, SwiftTLSKit 2.0.0, SwiftOAuthServer 0.16.1, SwiftSigning 0.3.0 (new in the graph).
+
+### Earlier unreleased changes, now released
+
 ### Changed
 - SwiftMCPServer 8.1.0: server info reports the authentication the listener actually enforces.
 
@@ -125,5 +137,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Linux compatibility with canImport(NaturalLanguage) guards
 - 183 tests covering domain logic, tool registration, and schema contracts
 
-[Unreleased]: https://github.com/jpurnell/GeoSEOMCP/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/jpurnell/GeoSEOMCP/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/jpurnell/GeoSEOMCP/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/jpurnell/GeoSEOMCP/releases/tag/0.1.0

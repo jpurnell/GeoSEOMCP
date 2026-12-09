@@ -38,6 +38,9 @@ geoseo-mcp-server --http 8081
 geoseo-mcp-server --http 9081 --host 0.0.0.0
 ```
 
+Over TLS the listener offers only the X25519MLKEM768 and secp384r1 key-exchange groups
+(SwiftMCPServer 9.0.0); a client that offers neither is refused in the handshake.
+
 Authentication is required either way: with no key configured every request is refused.
 Create one with `geoseo-mcp-server --generate-key`, or supply `MCP_API_KEYS`.
 
