@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed (SwiftMCPServer 9.1.1)
+- A server that cannot start (port in use, unusable certificate, bad flag) now writes why and exits with status 1 instead of crashing.
+
 ### Changed (behavior)
 - **The server no longer listens beyond loopback without enforced authentication.** `main.swift` now calls
   `.refuseUnauthenticatedExposure()`: with `--host` set to a non-loopback address and authentication off
