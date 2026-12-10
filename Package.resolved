@@ -1,5 +1,5 @@
 {
-  "originHash" : "6baf58e5c20ae9a0d512aed906ac66600d90f4803846c4be5cb693cdb1e0cf43",
+  "originHash" : "6708ad2db04e8364b79547976b27906c6cc2e644afb02ebe3f10d14b9dbcccc4",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -285,8 +285,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftMCPServer.git",
       "state" : {
-        "revision" : "b219a432b497aa49ec1414efe75ff6d6a15bb9ce",
-        "version" : "9.0.0"
+        "revision" : "f2f2bd81c20903ba0ff8e41cddd5526614d3a00c",
+        "version" : "9.1.0"
       }
     },
     {

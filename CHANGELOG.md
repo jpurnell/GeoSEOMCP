@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (behavior)
+- **The server no longer listens beyond loopback without enforced authentication.** `main.swift` now calls
+  `.refuseUnauthenticatedExposure()`: with `--host` set to a non-loopback address and authentication off
+  (`MCP_AUTH_REQUIRED=false` on a server with no keys and no OAuth), startup prints the refusal and exits with
+  status 1. Authenticated listeners, loopback listeners and stdio are unchanged.
+- SwiftMCPServer `from: "9.0.0"` -> `from: "9.1.0"` (`KitTransport` trait unchanged).
+
 ## [1.0.0] - 2026-12-09
 
 **Major: the HTTPS listener's TLS now offers X25519MLKEM768 then secp384r1 only, by default.** SwiftMCPServer `from: "8.1.0"` -> `from: "9.0.0"` (with the `KitTransport` trait), which brings SwiftHTTPService 2.0.0 and SwiftTLSKit 2.0.0. No source change in this package; `Package.swift`/`Package.resolved` only. The version matches the `1.0.0` the server already reports as its `serverVersion`.
