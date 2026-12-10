@@ -60,6 +60,8 @@ analysis logic.
 
 - [x] Built on SwiftMCPServer 9.0.0 (2026-12-09, release 1.0.0): TLS offers X25519MLKEM768 and
       secp384r1 only by default; API keys are in `api-keys.sqlite` (8.0.0)
+- [x] Built on SwiftMCPServer 9.1.0 (2026-12-10, unreleased): refuses to listen beyond loopback
+      without enforced authentication
 
 ### Priorities
 **[NEEDS INPUT]**
@@ -85,7 +87,7 @@ new platforms appear and user-agent strings change, so it needs a maintenance st
 
 ---
 
-**Last Updated:** 2026-12-09 — reconciled Current Status with SwiftMCPServer 9.0.0 / release 1.0.0 (CHANGELOG, README TLS note); previously 2026-11-22 — resolved swift-nio 2.105.0 / swift-nio-ssl 2.37.6 (security advisories); previously 2026-10-04 — SwiftMCPServer 5.0.0. Added the migration to Current Status.
+**Last Updated:** 2026-12-10 — added SwiftMCPServer 9.1.0 to Current Status; previously 2026-12-09 — reconciled Current Status with SwiftMCPServer 9.0.0 / release 1.0.0 (CHANGELOG, README TLS note); previously 2026-11-22 — resolved swift-nio 2.105.0 / swift-nio-ssl 2.37.6 (security advisories); previously 2026-10-04 — SwiftMCPServer 5.0.0. Added the migration to Current Status.
 The architecture line is unchanged in substance — transport, framing, and authentication
 still come from `SwiftMCPServer` — but two of that package's defaults moved and are now
 this server's behaviour: the HTTP listener is loopback-only until `--host` says otherwise,
